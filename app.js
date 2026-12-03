@@ -459,10 +459,10 @@ function renderInicio(el) {
     S.aj.inicio = f.inicio; S.aj.comidas_dia = Number(f.comidas_dia);
     Object.assign(S.aj.perfil, { peso_inicial: num(f.peso), altura: num(f.altura), edad: num(f.edad), sexo: f.sexo, actividad: f.actividad });
     const o = calcObjetivos(S.aj.perfil);
-    if (o) S.aj.objetivos = { kcal: o.kcal, proteina: o.proteina };
+    if (o && !S.aj.objetivos.kcal) S.aj.objetivos = { kcal: o.kcal, proteina: o.proteina };
     await guardarAjustes();
     render();
-    toast(o ? `Objetivo: ${o.kcal} kcal y ${o.proteina} g de proteína al día` : "Reto creado");
+    toast(S.aj.objetivos.kcal ? `Objetivo: ${S.aj.objetivos.kcal} kcal y ${S.aj.objetivos.proteina} g de proteína al día` : "Reto creado");
   };
 }
 ACC.tab = b => irA(b.dataset.tab);
