@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reto 90</title>
+<meta name="theme-color" content="#f4f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Reto 90">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<!-- Login -->
+<section id="vLogin" class="login oculto">
+  <div class="login-caja">
+    <div class="marca"><span class="marca-num">90</span><span>Reto</span></div>
+    <h1>Noventa días.<br>Un registro cada día.</h1>
+    <p class="muted">Entra con el mismo usuario de Supabase que usas en gastos, Foco y Vinted.</p>
+    <form id="fLogin">
+      <label>Email<input id="email" type="email" autocomplete="username" required></label>
+      <label>Contraseña<input id="pass" type="password" autocomplete="current-password" required></label>
+      <p id="loginErr" class="error oculto"></p>
+      <button class="btn primario ancho" type="submit">Entrar</button>
+    </form>
+    <button id="btnLocal" class="btn ancho" type="button">Probar sin cuenta</button>
+    <p class="muted pequeno">En modo prueba todo se guarda solo en este navegador.</p>
+  </div>
+</section>
+
+<!-- App -->
+<div id="vApp" class="app oculto">
+  <header class="cabecera">
+    <div class="cab-izq">
+      <span class="marca-num mini">90</span>
+      <span id="cabDia" class="cab-dia"></span>
+      <span id="badgeLocal" class="pill aviso oculto">Modo prueba</span>
+    </div>
+    <button id="btnAjustes" class="icono" type="button" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <main class="contenido">
+    <section id="tHoy" class="vista"></section>
+    <section id="tComidas" class="vista oculto"></section>
+    <section id="tEntreno" class="vista oculto"></section>
+    <section id="tProgreso" class="vista oculto"></section>
+  </main>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button data-tab="hoy" class="activo" type="button">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>Hoy</span></button>
+    <button data-tab="comidas" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 3 3v7M10 3v8a3 3 0 0 1-3 3M7 3v6"/><path d="M17 21V3c-2.2 1-4 3.6-4 7 0 2 1 3 4 3"/></svg><span>Comidas</span></button>
+    <button data-tab="entreno" type="button">
+      <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg><span>Entreno</span></button>
+    <button data-tab="progreso" type="button">
+      <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg><span>Progreso</span></button>
+  </nav>
+</div>
+
+<!-- Inputs de fotos (cámara o galería) -->
+<input id="inFotoComida" type="file" accept="image/*" capture="environment" hidden>
+<input id="inFotoGaleria" type="file" accept="image/*" hidden>
+<input id="inFotoFisico" type="file" accept="image/*" hidden>
+<input id="inFotosRutina" type="file" accept="image/*" multiple hidden>
+
+<!-- Diálogos (se rellenan desde app.js) -->
+<dialog id="dlg" class="hoja"><div id="dlgCuerpo"></div></dialog>
+<dialog id="dlgSesion" class="pantalla"><div id="sesionCuerpo"></div></dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="entreno.js"></script>
+<script>arrancar();</script>
+</body>
+</html>
