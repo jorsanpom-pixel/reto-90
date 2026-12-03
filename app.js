@@ -471,11 +471,15 @@ ACC.verDia = b => { fechaComidas = b.dataset.fecha; irA("comidas"); };
 /* ---------- Comidas ---------- */
 const momentoAhora = () => { const h = new Date().getHours() + new Date().getMinutes() / 60; return h < 11 ? "desayuno" : h < 16.5 ? "comida" : h < 19.5 ? "merienda" : "cena"; };
 const claseNota = n => n >= 8 ? "alta" : n >= 5 ? "media" : "baja";
+let vistaCom = "registro";
+ACC.vistaCom = b => { vistaCom = b.dataset.v; renderComidas(); };
 function renderComidas() {
   const el = $("#tComidas"), iso = fechaComidas, hoy = hoyISO();
+  const seg = `<div class="momentos" style="margin:12px 0 0"><button class="chip ${vistaCom === "registro" ? "sel" : ""}" data-acc="vistaCom" data-v="registro">Registro</button><button class="chip ${vistaCom === "dieta" ? "sel" : ""}" data-acc="vistaCom" data-v="dieta">Dieta de la semana</button></div>`;
+  if (vistaCom === "dieta") return renderDieta(el, seg);
   const lista = comidasDe(iso).sort((a, b) => MOMENTOS.findIndex(m => m.id === a.momento) - MOMENTOS.findIndex(m => m.id === b.momento) || a.created_at.localeCompare(b.created_at));
   const t = totalesDia(iso), o = S.aj.objetivos, d = diaReto(iso);
-  let h = `<div class="nav-fecha">
+  let h = seg + `<div class="nav-fecha">
     <button class="icono" data-acc="diaComidas" data-n="-1" aria-label="Día anterior">${ICO.izq}</button>
     <div class="centro"><b>${iso === hoy ? "Hoy" : iso === sumarDias(hoy, -1) ? "Ayer" : fechaCorta(iso)}</b><span>${fechaLarga(iso)}${d >= 1 && d <= DURACION ? " · día " + d : ""}</span></div>
     <button class="icono" data-acc="diaComidas" data-n="1" aria-label="Día siguiente" ${iso >= hoy ? "disabled style='opacity:.3'" : ""}>${ICO.flecha}</button></div>`;
@@ -550,7 +554,7 @@ identifica cada alimento, estima la ración por el tamaño del plato, cubiertos 
 Si la persona añade una nota, tenla en cuenta. Si la foto no es comida, es_comida=false y el resto a 0.
 "nota" (1-10): lo bien que encaja con la recomposición corporal (proteína suficiente, comida real, calorías razonables para ese momento del día).
 "comentario": 1-2 frases en español, tuteando, concretas y útiles (qué añadir o cambiar la próxima vez), sin sermones.`,
-      texto: `${contextoUsuario()}\nMomento: ${row.momento}. Lo que lleva hoy antes de esta comida: ${llevas.kcal} kcal y ${llevas.prot} g de proteína.${row.nota ? "\nNota de la persona: " + row.nota : ""}`,
+      texto: `${contextoUsuario()}\nMomento: ${row.momento}. Lo que lleva hoy antes de esta comida: ${llevas.kcal} kcal y ${llevas.prot} g de proteína.${planDe(row.momento) ? "\nLo que tenía planificado en su dieta para este momento: " + planDe(row.momento) + ". Comenta si se ajusta al plan." : ""}${row.nota ? "\nNota de la persona: " + row.nota : ""}`,
       imagenes: [img], schema: SCH_COMIDA,
     });
     if (analisis.es_comida === false) analisis = { error: "No parece una foto de comida." };
